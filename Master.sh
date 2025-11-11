@@ -3,8 +3,8 @@
 #scripts=${dirname $0}
 
 function deeptoolsref {
-samefiles=$(grep $type $files | cut -f3 | sed 's/$/_pos.bw/g'| tr '\n' ' ')
-oppfiles=$(grep $type $files | cut -f3 | sed 's/$/_neg.bw/g'| tr '\n' ' ')
+samefiles=$(grep -F "$type" "$files" | cut -f1 | sed 's/\.bw$//' | sed 's|$|_pos.bw|' | sed 's|^|separate_strands/|' | tr '\n' ' ')
+oppfiles=$(grep -F "$type" "$files" | cut -f1 | sed 's/\.bw$//' | sed 's|$|_neg.bw|' | sed 's|^|separate_strands/|' | tr '\n' ' ')
 computeMatrix reference-point -R $out/temp/${base}_pos.bed -a 3000 -b 3000 -S $(echo $samefiles $oppfiles) --referencePoint TSS -o $out/temp/${base}_${type}_pos_TSS.gz --outFileSortedRegions $out/temp/${base}_${type}_pos_TSS.bed --numberOfProcessors max -bs $bin --averageTypeBins sum  --missingDataAsZero 
 computeMatrix reference-point -R $out/temp/${base}_pos.bed -a 3000 -b 3000 -S $(echo $samefiles $oppfiles) --referencePoint TES -o $out/temp/${base}_${type}_pos_TTS.gz --outFileSortedRegions $out/temp/${base}_${type}_pos_TTS.bed --numberOfProcessors max -bs $bin --averageTypeBins sum  --missingDataAsZero 
 computeMatrix reference-point -R $out/temp/${base}_neg.bed -a 3000 -b 3000 -S $(echo $oppfiles $samefiles) --referencePoint TSS -o $out/temp/${base}_${type}_neg_TSS.gz --outFileSortedRegions $out/temp/${base}_${type}_neg_TSS.bed --numberOfProcessors max -bs $bin --averageTypeBins sum  --missingDataAsZero 
